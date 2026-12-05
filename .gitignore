@@ -1,0 +1,28 @@
+# Unreal generated
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+Build/
+
+# Assets - managed by Perforce
+Content/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.user
+*.VC.db
+*.opendb
+
+# VS upgrade leftovers
+Backup/
+UpgradeLog*.htm
+
+# Plugins build output (if you add plugins later)
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
