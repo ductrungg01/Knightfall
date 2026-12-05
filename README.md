@@ -48,7 +48,7 @@ Knightfall/
 
 ## Progress
 
-Following the course sections:
+Following the course sections (last updated: 2026-12-05):
 
 - [x] Introduction
 - [x] C programming
