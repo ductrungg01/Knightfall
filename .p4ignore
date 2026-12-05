@@ -1,0 +1,49 @@
+# Perforce ignore rules for Knightfall
+# Perforce only manages Content/. Everything else is tracked by git or generated.
+# Activate once per machine:  p4 set P4IGNORE=.p4ignore
+
+# --- Tracked by git, never submit to Perforce ---
+.git/
+.gitignore
+.gitattributes
+Source/
+Config/
+*.uproject
+.vsconfig
+README.md
+CLAUDE.md
+.claude/
+
+# --- Unreal generated ---
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+Build/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# --- IDE / Visual Studio ---
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.user
+*.VC.db
+*.opendb
+Backup/
+UpgradeLog*.htm
+
+# --- Perforce local config ---
+.p4config
+p4config.txt
+
+# --- OS / temp junk (also inside Content/) ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+~$*

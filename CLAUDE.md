@@ -10,6 +10,7 @@ Knightfall is a Soulslike action game prototype in **Unreal Engine 5.8** with C+
 
 - Git tracks only `Source/`, `Config/`, `Knightfall.uproject`, `.vsconfig` and `README.md`.
 - `Content/` (maps, Blueprints, meshes, animations, data asset instances) lives in **Perforce** and is git-ignored. Do not try to add it to git. C++ changes that rename `UPROPERTY`s or classes can break assets you cannot see. Add redirects in `Config/DefaultEngine.ini` (`+ActiveClassRedirects` / `+ClassRedirects`, which already map the old `LearnCpp` / `TP_ThirdPerson` names) when renaming.
+- `.p4ignore` (root, tracked by git) keeps Perforce to `Content/` only: it ignores everything git tracks plus generated folders. It only takes effect after `p4 set P4IGNORE=.p4ignore`. Keep it in sync with `.gitignore` when adding new top-level files.
 - `*.sln` / `*.slnx`, `Binaries/`, `Intermediate/`, `Saved/`, `DerivedDataCache/` are generated and ignored.
 
 ## Build
