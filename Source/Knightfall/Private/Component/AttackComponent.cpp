@@ -54,12 +54,52 @@ void UAttackComponent::TraceHit()
 	if (!AttackInterface)
 		return;
 
-	const FVector& StartLocation =
+	const FVector StartLocation =
 		AttackInterface->I_GetSocketLocation(BaseCharacterData->TraceStartSocketName);
 
-	const FVector& EndLocation =
+	const FVector EndLocation =
 		AttackInterface->I_GetSocketLocation(BaseCharacterData->TraceEndSocketName);
 
+	if (!bHasLastTraceLocation)
+	{
+		LastTraceStartLocation = StartLocation;
+		LastTraceEndLocation = EndLocation;
+		bHasLastTraceLocation = true;
+	}
+
+	// A fast swing moves the blade far between two frames: trace intermediate blade positions,
+	// spaced one radius apart, so a target in between is not skipped
+	const float MovedDistance = FMath::Max(
+		FVector::Dist(LastTraceStartLocation, StartLocation),
+		FVector::Dist(LastTraceEndLocation, EndLocation)
+	);
+
+	const float StepLength = FMath::Max(BaseCharacterData->TraceRadius, 1.f);
+
+	const int32 SubstepCount = FMath::Clamp(
+		FMath::CeilToInt(MovedDistance / StepLength),
+		1,
+		FMath::Max(BaseCharacterData->MaxTraceSubsteps, 1)
+	);
+
+	bool bDoHitSomething = false;
+
+	for (int32 Step = 1; Step <= SubstepCount; ++Step)
+	{
+		const float Alpha = static_cast<float>(Step) / SubstepCount;
+
+		bDoHitSomething |= TraceSegment(
+			FMath::Lerp(LastTraceStartLocation, StartLocation, Alpha),
+			FMath::Lerp(LastTraceEndLocation, EndLocation, Alpha)
+		);
+	}
+
+	LastTraceStartLocation = StartLocation;
+	LastTraceEndLocation = EndLocation;
+}
+
+bool UAttackComponent::TraceSegment(const FVector& StartLocation, const FVector& EndLocation)
+{
 	TArray<FHitResult> HitResults;
 
 	bool bDoHitSomething = UKismetSystemLibrary::SphereTraceMultiForObjects(
@@ -79,10 +119,7 @@ void UAttackComponent::TraceHit()
 	);
 
 	if (!bDoHitSomething)
-		return;
-
-	HittedActors.Empty();
-	HitCount = 0;
+		return false;
 
 	for (const auto& HitResult : HitResults)
 	{
@@ -108,18 +145,14 @@ void UAttackComponent::TraceHit()
 			);
 		}
 
-		HitCount++;
 		HittedActors.Emplace(HitResult.GetActor());
 	}
 
-	FString DebugMessage = FString::Printf(TEXT("Hit Count: %d"), HitCount);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			1.f,
-			FColor::Cyan,
-			DebugMessage
-		);
-	}
+	return true;
+}
+
+void UAttackComponent::SetupTraceHit()
+{
+	HittedActors.Empty();
+	bHasLastTraceLocation = false;
 }

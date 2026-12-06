@@ -34,6 +34,10 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
 	FName TraceEndSocketName = "FX_Sword_Top";
 
+	// Upper bound on intermediate traces per frame, used to fill the gap a fast swing leaves between two frames
+	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit", meta = (ClampMin = "1"))
+	int32 MaxTraceSubsteps = 16;
+
 	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
 	float TraceDebugDrawTime = 1.0f;
 };

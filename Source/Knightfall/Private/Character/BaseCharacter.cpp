@@ -64,9 +64,6 @@ void ABaseCharacter::PostInitializeComponents()
 void ABaseCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-	if (AttackComponent)
-		AttackComponent->TraceHit();
 }
 
 void ABaseCharacter::I_PlayAttackMontage(UAnimMontage* AttackMontage)
@@ -87,6 +84,18 @@ FVector ABaseCharacter::I_GetSocketLocation(const FName& SocketName) const
 	if (!GetMesh())
 		return FVector();
 	return GetMesh()->GetSocketLocation(SocketName);
+}
+
+void ABaseCharacter::I_ANS_BeginTraceHit()
+{
+	if (AttackComponent)
+		AttackComponent->SetupTraceHit();
+}
+
+void ABaseCharacter::I_ANS_TraceHit()
+{
+	if (AttackComponent)
+		AttackComponent->TraceHit();
 }
 
 void ABaseCharacter::BeginPlay()
