@@ -12,7 +12,6 @@ struct FInputActionValue;
 class UEnhancedInputData;
 class UBaseCharacterData;
 class UAnimMontage;
-enum EObjectTypeQuery;
 
 UCLASS()
 class KNIGHTFALL_API ABaseCharacter :
@@ -37,6 +36,7 @@ public:
 	// Attack Interface
 	virtual void I_PlayAttackMontage(UAnimMontage* AttackMontage) override;
 	virtual void I_AN_EndAttack() override;
+	virtual FVector I_GetSocketLocation(const FName& SocketName) const override;
 
 private:
 	void Look(const FInputActionValue& Value);
@@ -58,13 +58,4 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Character Data")
 	UBaseCharacterData* BaseCharacterData;
-
-	// Trace Hit
-	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
-	TArray<TEnumAsByte<EObjectTypeQuery>> TraceObjectTypes;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
-	TArray<AActor*> TraceIgnoreActors;
-
-	TArray<AActor*> HitActors;
 };

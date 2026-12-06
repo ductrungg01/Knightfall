@@ -4,9 +4,11 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+
 #include "DataAsset/EnhancedInputData.h"
+#include "DataAsset/BaseCharacterData.h"
+
 #include "Component/AttackComponent.h"
-#include "Kismet/KismetSystemLibrary.h"
 
 ABaseCharacter::ABaseCharacter()
 {
@@ -63,70 +65,8 @@ void ABaseCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	const FVector StartLocation = GetActorLocation();
-	const FVector EndLocation = StartLocation + GetActorForwardVector() * 1000.f;
-	TArray<FHitResult> HitResults;
-
-	bool bDoHitSomething = UKismetSystemLibrary::LineTraceMultiForObjects(
-		this,
-		StartLocation,
-		EndLocation,
-		TraceObjectTypes,
-		false,
-		TraceIgnoreActors,
-		EDrawDebugTrace::ForOneFrame,
-		HitResults,
-		true
-	);
-
-	if (!bDoHitSomething)
-		return;
-
-	HitActors.Empty();
-	int HitCount = 0;
-
-	for (const auto& HitResult : HitResults)
-	{
-		if (HitActors.Contains(HitResult.GetActor()))
-			continue;
-
-#if !UE_BUILD_SHIPPING
-		UKismetSystemLibrary::DrawDebugLine(
-			this,
-			StartLocation,
-			HitResult.ImpactPoint,
-			FLinearColor::Red,
-			EDrawDebugTrace::ForOneFrame,
-			1.f
-		);
-
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(
-				-1,
-				1.f,
-				FColor::Cyan,
-				FString::Printf(TEXT("Hit Actor: %s"), *HitResult.BoneName.ToString())
-			);
-		}
-#endif
-
-		HitCount++;
-		HitActors.Emplace(HitResult.GetActor());
-	}
-
-	FString DebugMessage = FString::Printf(TEXT("Hit Count: %d"), HitCount);
-#if !UE_BUILD_SHIPPING
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			1.f,
-			FColor::Cyan,
-			DebugMessage
-		);
-	}
-#endif
+	if (AttackComponent)
+		AttackComponent->TraceHit();
 }
 
 void ABaseCharacter::I_PlayAttackMontage(UAnimMontage* AttackMontage)
@@ -140,6 +80,13 @@ void ABaseCharacter::I_AN_EndAttack()
 	{
 		AttackComponent->EN_EndAttack();
 	}
+}
+
+FVector ABaseCharacter::I_GetSocketLocation(const FName& SocketName) const
+{
+	if (!GetMesh())
+		return FVector();
+	return GetMesh()->GetSocketLocation(SocketName);
 }
 
 void ABaseCharacter::BeginPlay()
