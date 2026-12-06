@@ -32,7 +32,7 @@ void UAttackComponent::Attack()
 	bIsAttacking = true;
 	if (bIsAttacking)
 	{
-		// logic;
+		// logic of attack, such as dealing damage, playing effects, etc.
 	}
 }
 
