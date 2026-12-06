@@ -67,10 +67,11 @@ void ABaseCharacter::Tick(float DeltaTime)
 	const FVector EndLocation = StartLocation + GetActorForwardVector() * 1000.f;
 	TArray<FHitResult> HitResults;
 
-	bool bDoHitSomething = UKismetSystemLibrary::LineTraceMultiForObjects(
+	bool bDoHitSomething = UKismetSystemLibrary::SphereTraceMultiForObjects(
 		this,
 		StartLocation,
 		EndLocation,
+		TraceRadius,
 		TraceObjectTypes,
 		false,
 		TraceIgnoreActors,
@@ -90,7 +91,6 @@ void ABaseCharacter::Tick(float DeltaTime)
 		if (HitActors.Contains(HitResult.GetActor()))
 			continue;
 
-#if !UE_BUILD_SHIPPING
 		UKismetSystemLibrary::DrawDebugLine(
 			this,
 			StartLocation,
@@ -109,14 +109,19 @@ void ABaseCharacter::Tick(float DeltaTime)
 				FString::Printf(TEXT("Hit Actor: %s"), *HitResult.BoneName.ToString())
 			);
 		}
-#endif
+
+		// Draw Sphere
+		UKismetSystemLibrary::DrawDebugSphere(
+			this,
+			HitResult.ImpactPoint,
+			10.0f
+		);
 
 		HitCount++;
 		HitActors.Emplace(HitResult.GetActor());
 	}
 
 	FString DebugMessage = FString::Printf(TEXT("Hit Count: %d"), HitCount);
-#if !UE_BUILD_SHIPPING
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(
@@ -126,7 +131,6 @@ void ABaseCharacter::Tick(float DeltaTime)
 			DebugMessage
 		);
 	}
-#endif
 }
 
 void ABaseCharacter::I_PlayAttackMontage(UAnimMontage* AttackMontage)

@@ -67,4 +67,7 @@ private:
 	TArray<AActor*> TraceIgnoreActors;
 
 	TArray<AActor*> HitActors;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
+	float TraceRadius = 20.0f;
 };
