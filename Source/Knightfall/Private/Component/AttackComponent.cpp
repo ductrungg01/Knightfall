@@ -30,6 +30,9 @@ void UAttackComponent::Attack()
 	if (BaseCharacterData && BaseCharacterData->AttackMontage && AttackInterface)
 		AttackInterface->I_PlayAttackMontage(BaseCharacterData->AttackMontage);
 	bIsAttacking = true;
+	if (bIsAttacking) {
+			// logic;
+	}
 }
 
 void UAttackComponent::SetupAttackComponent(UBaseCharacterData* InBaseCharacterData)
