@@ -4,8 +4,12 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+
 #include "DataAsset/EnhancedInputData.h"
+#include "DataAsset/BaseCharacterData.h"
+
 #include "Component/AttackComponent.h"
+
 #include "Kismet/KismetSystemLibrary.h"
 
 ABaseCharacter::ABaseCharacter()
@@ -63,32 +67,45 @@ void ABaseCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	const FVector StartLocation = GetActorLocation();
-	const FVector EndLocation = StartLocation + GetActorForwardVector() * 1000.f;
+	if (!BaseCharacterData)
+		return;
+
+	if (!GetMesh())
+		return;
+
+	const FVector& StartLocation =
+		GetMesh()->GetSocketLocation(BaseCharacterData->TraceStartSocketName);
+
+	const FVector& EndLocation =
+		GetMesh()->GetSocketLocation(BaseCharacterData->TraceEndSocketName);
+
 	TArray<FHitResult> HitResults;
 
 	bool bDoHitSomething = UKismetSystemLibrary::SphereTraceMultiForObjects(
 		this,
 		StartLocation,
 		EndLocation,
-		TraceRadius,
-		TraceObjectTypes,
+		BaseCharacterData->TraceRadius,
+		BaseCharacterData->TraceObjectTypes,
 		false,
-		TraceIgnoreActors,
-		EDrawDebugTrace::ForOneFrame,
+		BaseCharacterData->TraceIgnoreActors,
+		EDrawDebugTrace::ForDuration,
 		HitResults,
-		true
+		true,
+		FLinearColor::Red,
+		FLinearColor::Green,
+		BaseCharacterData->TraceDebugDrawTime
 	);
 
 	if (!bDoHitSomething)
 		return;
 
-	HitActors.Empty();
-	int HitCount = 0;
+	HittedActors.Empty();
+	HitCount = 0;
 
 	for (const auto& HitResult : HitResults)
 	{
-		if (HitActors.Contains(HitResult.GetActor()))
+		if (HittedActors.Contains(HitResult.GetActor()))
 			continue;
 
 		UKismetSystemLibrary::DrawDebugLine(
@@ -110,15 +127,8 @@ void ABaseCharacter::Tick(float DeltaTime)
 			);
 		}
 
-		// Draw Sphere
-		UKismetSystemLibrary::DrawDebugSphere(
-			this,
-			HitResult.ImpactPoint,
-			10.0f
-		);
-
 		HitCount++;
-		HitActors.Emplace(HitResult.GetActor());
+		HittedActors.Emplace(HitResult.GetActor());
 	}
 
 	FString DebugMessage = FString::Printf(TEXT("Hit Count: %d"), HitCount);

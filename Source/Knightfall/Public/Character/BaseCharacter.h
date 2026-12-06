@@ -12,7 +12,6 @@ struct FInputActionValue;
 class UEnhancedInputData;
 class UBaseCharacterData;
 class UAnimMontage;
-enum EObjectTypeQuery;
 
 UCLASS()
 class KNIGHTFALL_API ABaseCharacter :
@@ -59,15 +58,6 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Character Data")
 	UBaseCharacterData* BaseCharacterData;
 
-	// Trace Hit
-	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
-	TArray<TEnumAsByte<EObjectTypeQuery>> TraceObjectTypes;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
-	TArray<AActor*> TraceIgnoreActors;
-
-	TArray<AActor*> HitActors;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Trace Hit")
-	float TraceRadius = 20.0f;
+	TArray<AActor*> HittedActors;
+	int HitCount = 0;
 };
