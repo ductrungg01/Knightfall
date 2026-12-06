@@ -16,7 +16,8 @@ void UBaseAnimInstance::NativeInitializeAnimation()
 
 void UBaseAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 {
-	if (MovementComponent) {
+	if (MovementComponent)
+	{
 		GroundSpeed = UKismetMathLibrary::VSizeXY(MovementComponent->Velocity); // Only get X and Y, ignore Z for ground speed
 		bShouldMove = GroundSpeed > 0.f;
 	}

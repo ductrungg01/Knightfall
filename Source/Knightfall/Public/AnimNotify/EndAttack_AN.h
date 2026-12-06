@@ -7,16 +7,17 @@
 #include "EndAttack_AN.generated.h"
 
 /**
- * 
+ *
  */
 UCLASS()
 class KNIGHTFALL_API UEndAttack_AN : public UAnimNotify
 {
 	GENERATED_BODY()
-	
+
 public:
 	virtual void Notify(
-		USkeletalMeshComponent* MeshComp, 
-		UAnimSequenceBase* Animation, 
-		const FAnimNotifyEventReference& EventReference) override;
+		USkeletalMeshComponent* MeshComp,
+		UAnimSequenceBase* Animation,
+		const FAnimNotifyEventReference& EventReference
+	) override;
 };

@@ -15,8 +15,8 @@ class UAnimMontage;
 enum EObjectTypeQuery;
 
 UCLASS()
-class KNIGHTFALL_API ABaseCharacter : 
-	public ACharacter, 
+class KNIGHTFALL_API ABaseCharacter :
+	public ACharacter,
 	public IAttackInterface
 {
 	GENERATED_BODY()
@@ -29,7 +29,7 @@ protected:
 
 	void AddMappingContextForCharacter();
 
-public:	
+public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void PostInitializeComponents() override;
 	virtual void Tick(float DeltaTime) override;
@@ -51,7 +51,7 @@ private:
 	UCameraComponent* CameraComponent;
 
 	UPROPERTY(VisibleAnywhere)
-	UAttackComponent* AttackComponent;	
+	UAttackComponent* AttackComponent;
 
 	UPROPERTY(EditDefaultsOnly, Category = "EnhancedInput")
 	UEnhancedInputData* EnhancedInputData;

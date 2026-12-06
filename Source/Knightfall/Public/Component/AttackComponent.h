@@ -10,19 +10,19 @@ class UBaseCharacterData;
 class ACharacter;
 class IAttackInterface;
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class KNIGHTFALL_API UAttackComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
-public:	
+public:
 	UAttackComponent();
 
 protected:
 	virtual void BeginPlay() override;
 
-public:	
-	//virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+public:
+	// virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 	void RequestAttack();
 	void SetupAttackComponent(UBaseCharacterData* InBaseCharacterData);
 	void EN_EndAttack();

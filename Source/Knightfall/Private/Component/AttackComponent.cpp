@@ -41,5 +41,3 @@ void UAttackComponent::EN_EndAttack()
 {
 	bIsAttacking = false;
 }
-
-

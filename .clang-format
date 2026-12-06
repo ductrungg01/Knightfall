@@ -1,0 +1,34 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Tabs, same as Unreal / Visual Studio
+UseTab: ForContinuationAndIndentation
+TabWidth: 4
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+
+# Main rule: opening brace always goes on its own line (Allman)
+BreakBeforeBraces: Allman
+
+# Never auto-wrap long lines; keep the line breaks as written
+ColumnLimit: 0
+
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortBlocksOnASingleLine: Never
+PointerAlignment: Left
+IndentCaseLabels: true
+NamespaceIndentation: All
+MaxEmptyLinesToKeep: 2
+BreakInheritanceList: AfterColon
+
+# Do not sort #includes: Unreal requires *.generated.h to be the last include
+SortIncludes: Never
+
+# When arguments are wrapped, put the closing ")" on its own line
+AlignAfterOpenBracket: BlockIndent
+# Keep (or omit) the blank line after public:/protected: as written
+EmptyLineAfterAccessModifier: Leave

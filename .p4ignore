@@ -13,6 +13,8 @@ Config/
 README.md
 CLAUDE.md
 .claude/
+.clang-format
+.github/
 
 # --- Unreal generated ---
 Binaries/

@@ -31,7 +31,7 @@ ABaseCharacter::ABaseCharacter()
 	GetCharacterMovement()->RotationRate = FRotator(0.f, 540.f, 0.f);
 
 	// Attack Component
-	AttackComponent = CreateDefaultSubobject<UAttackComponent>(TEXT("Attack Component")); 
+	AttackComponent = CreateDefaultSubobject<UAttackComponent>(TEXT("Attack Component"));
 }
 
 void ABaseCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -42,7 +42,8 @@ void ABaseCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 
-	if (EnhancedInputComponent && EnhancedInputData) {
+	if (EnhancedInputComponent && EnhancedInputData)
+	{
 		EnhancedInputComponent->BindAction(EnhancedInputData->IA_Look, ETriggerEvent::Triggered, this, &ABaseCharacter::Look);
 		EnhancedInputComponent->BindAction(EnhancedInputData->IA_Move, ETriggerEvent::Triggered, this, &ABaseCharacter::Move);
 		EnhancedInputComponent->BindAction(EnhancedInputData->IA_Attack, ETriggerEvent::Started, this, &ABaseCharacter::AttackPressed);
@@ -75,13 +76,16 @@ void ABaseCharacter::Tick(float DeltaTime)
 		true
 	);
 
-	if (!bDoHitSomething) return;
+	if (!bDoHitSomething)
+		return;
 
 	HitActors.Empty();
 	int HitCount = 0;
 
-	for (const auto& HitResult : HitResults) {
-		if (HitActors.Contains(HitResult.GetActor())) continue;
+	for (const auto& HitResult : HitResults)
+	{
+		if (HitActors.Contains(HitResult.GetActor()))
+			continue;
 
 #if !UE_BUILD_SHIPPING
 		UKismetSystemLibrary::DrawDebugLine(
@@ -93,7 +97,8 @@ void ABaseCharacter::Tick(float DeltaTime)
 			1.f
 		);
 
-		if (GEngine) {
+		if (GEngine)
+		{
 			GEngine->AddOnScreenDebugMessage(
 				-1,
 				1.f,
@@ -109,7 +114,8 @@ void ABaseCharacter::Tick(float DeltaTime)
 
 	FString DebugMessage = FString::Printf(TEXT("Hit Count: %d"), HitCount);
 #if !UE_BUILD_SHIPPING
-	if (GEngine) {
+	if (GEngine)
+	{
 		GEngine->AddOnScreenDebugMessage(
 			-1,
 			1.f,
@@ -127,7 +133,8 @@ void ABaseCharacter::I_PlayAttackMontage(UAnimMontage* AttackMontage)
 
 void ABaseCharacter::I_AN_EndAttack()
 {
-	if (AttackComponent) {
+	if (AttackComponent)
+	{
 		AttackComponent->EN_EndAttack();
 	}
 }
@@ -141,7 +148,8 @@ void ABaseCharacter::AddMappingContextForCharacter()
 {
 	APlayerController* PlayerController = Cast<APlayerController>(GetController());
 
-	if (PlayerController->GetLocalPlayer() == nullptr) return;
+	if (PlayerController->GetLocalPlayer() == nullptr)
+		return;
 
 	UEnhancedInputLocalPlayerSubsystem* EnhanceInputSubSystem =
 		ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer());
@@ -156,7 +164,7 @@ void ABaseCharacter::Look(const FInputActionValue& Value)
 
 	if (LookAxisVector.X != 0.f)
 		AddControllerYawInput(LookAxisVector.X);
-	
+
 	if (LookAxisVector.Y != 0.f)
 		AddControllerPitchInput(LookAxisVector.Y);
 }

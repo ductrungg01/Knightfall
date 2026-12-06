@@ -1,0 +1,30 @@
+name: Format check
+
+# When to run: on push or pull request to dev / main
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  clang-format:
+    # Free GitHub-hosted Linux runner; Unreal is not needed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Install clang-format (version 22, same as Visual Studio)
+        run: pip install "clang-format==22.*"
+
+      - name: Check formatting
+        run: |
+          clang-format --version
+          find Source -type f \( -name '*.h' -o -name '*.cpp' \) -print0 \
+            | xargs -0 clang-format --dry-run --Werror

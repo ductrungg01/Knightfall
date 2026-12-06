@@ -3,6 +3,6 @@
 #include "Knightfall.h"
 #include "Modules/ModuleManager.h"
 
-IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, Knightfall, "Knightfall" );
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Knightfall, "Knightfall");
 
 DEFINE_LOG_CATEGORY(LogKnightfall)

@@ -15,10 +15,7 @@ class AKnightfallGameMode : public AGameModeBase
 	GENERATED_BODY()
 
 public:
-	
+
 	/** Constructor */
 	AKnightfallGameMode();
 };
-
-
-
