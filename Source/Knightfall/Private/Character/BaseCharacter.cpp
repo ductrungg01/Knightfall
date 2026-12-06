@@ -61,6 +61,8 @@ void ABaseCharacter::PostInitializeComponents()
 
 void ABaseCharacter::Tick(float DeltaTime)
 {
+	Super::Tick(DeltaTime);
+
 	const FVector StartLocation = GetActorLocation();
 	const FVector EndLocation = StartLocation + GetActorForwardVector() * 1000.f;
 	TArray<FHitResult> HitResults;
