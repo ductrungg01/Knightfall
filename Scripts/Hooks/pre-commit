@@ -1,0 +1,8 @@
+#!/bin/sh
+# Formats the staged C++ files with clang-format before each commit.
+# The logic lives in Scripts/Format.ps1 (-Staged mode).
+#
+# Enable once per clone:   git config core.hooksPath Scripts/Hooks
+# Skip it for one commit:  git commit --no-verify
+
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(git rev-parse --show-toplevel)/Scripts/Format.ps1" -Staged

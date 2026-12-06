@@ -15,6 +15,7 @@ CLAUDE.md
 .claude/
 .clang-format
 .github/
+Scripts/
 
 # --- Unreal generated ---
 Binaries/
