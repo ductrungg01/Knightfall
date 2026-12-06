@@ -15,27 +15,32 @@ class KNIGHTFALL_API UAttackComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
-public:
-	UAttackComponent();
+private:
+
+	UPROPERTY()
+	TScriptInterface<IAttackInterface> AttackInterface;
+	UPROPERTY()
+	UBaseCharacterData* BaseCharacterData;
+	bool bIsAttacking = false;
+
+	/*
+	 * Trace hit
+	 */
+	TArray<AActor*> HittedActors;
+	int HitCount = 0;
+
+	void Attack();
 
 protected:
+
 	virtual void BeginPlay() override;
 
 public:
+
+	UAttackComponent();
 	// virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 	void RequestAttack();
 	void SetupAttackComponent(UBaseCharacterData* InBaseCharacterData);
 	void EN_EndAttack();
-
-private:
-	void Attack();
-
-private:
-	UPROPERTY()
-	TScriptInterface<IAttackInterface> AttackInterface;
-
-	UPROPERTY()
-	UBaseCharacterData* BaseCharacterData;
-
-	bool bIsAttacking = false;
+	void TraceHit();
 };

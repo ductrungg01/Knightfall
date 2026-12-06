@@ -36,6 +36,7 @@ public:
 	// Attack Interface
 	virtual void I_PlayAttackMontage(UAnimMontage* AttackMontage) override;
 	virtual void I_AN_EndAttack() override;
+	virtual FVector I_GetSocketLocation(const FName& SocketName) const override;
 
 private:
 	void Look(const FInputActionValue& Value);
@@ -57,7 +58,4 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Character Data")
 	UBaseCharacterData* BaseCharacterData;
-
-	TArray<AActor*> HittedActors;
-	int HitCount = 0;
 };

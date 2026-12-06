@@ -10,8 +10,6 @@
 
 #include "Component/AttackComponent.h"
 
-#include "Kismet/KismetSystemLibrary.h"
-
 ABaseCharacter::ABaseCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -67,80 +65,8 @@ void ABaseCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (!BaseCharacterData)
-		return;
-
-	if (!GetMesh())
-		return;
-
-	const FVector& StartLocation =
-		GetMesh()->GetSocketLocation(BaseCharacterData->TraceStartSocketName);
-
-	const FVector& EndLocation =
-		GetMesh()->GetSocketLocation(BaseCharacterData->TraceEndSocketName);
-
-	TArray<FHitResult> HitResults;
-
-	bool bDoHitSomething = UKismetSystemLibrary::SphereTraceMultiForObjects(
-		this,
-		StartLocation,
-		EndLocation,
-		BaseCharacterData->TraceRadius,
-		BaseCharacterData->TraceObjectTypes,
-		false,
-		BaseCharacterData->TraceIgnoreActors,
-		EDrawDebugTrace::ForDuration,
-		HitResults,
-		true,
-		FLinearColor::Red,
-		FLinearColor::Green,
-		BaseCharacterData->TraceDebugDrawTime
-	);
-
-	if (!bDoHitSomething)
-		return;
-
-	HittedActors.Empty();
-	HitCount = 0;
-
-	for (const auto& HitResult : HitResults)
-	{
-		if (HittedActors.Contains(HitResult.GetActor()))
-			continue;
-
-		UKismetSystemLibrary::DrawDebugLine(
-			this,
-			StartLocation,
-			HitResult.ImpactPoint,
-			FLinearColor::Red,
-			EDrawDebugTrace::ForOneFrame,
-			1.f
-		);
-
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(
-				-1,
-				1.f,
-				FColor::Cyan,
-				FString::Printf(TEXT("Hit Actor: %s"), *HitResult.BoneName.ToString())
-			);
-		}
-
-		HitCount++;
-		HittedActors.Emplace(HitResult.GetActor());
-	}
-
-	FString DebugMessage = FString::Printf(TEXT("Hit Count: %d"), HitCount);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			1.f,
-			FColor::Cyan,
-			DebugMessage
-		);
-	}
+	if (AttackComponent)
+		AttackComponent->TraceHit();
 }
 
 void ABaseCharacter::I_PlayAttackMontage(UAnimMontage* AttackMontage)
@@ -154,6 +80,13 @@ void ABaseCharacter::I_AN_EndAttack()
 	{
 		AttackComponent->EN_EndAttack();
 	}
+}
+
+FVector ABaseCharacter::I_GetSocketLocation(const FName& SocketName) const
+{
+	if (!GetMesh())
+		return FVector();
+	return GetMesh()->GetSocketLocation(SocketName);
 }
 
 void ABaseCharacter::BeginPlay()
