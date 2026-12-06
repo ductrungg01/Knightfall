@@ -30,6 +30,10 @@ void UAttackComponent::Attack()
 	if (BaseCharacterData && BaseCharacterData->AttackMontage && AttackInterface)
 		AttackInterface->I_PlayAttackMontage(BaseCharacterData->AttackMontage);
 	bIsAttacking = true;
+	if (bIsAttacking)
+	{
+		// logic of attack, such as dealing damage, playing effects, etc.
+	}
 }
 
 void UAttackComponent::SetupAttackComponent(UBaseCharacterData* InBaseCharacterData)
