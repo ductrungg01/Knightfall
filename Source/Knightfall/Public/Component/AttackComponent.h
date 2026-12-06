@@ -27,9 +27,13 @@ private:
 	 * Trace hit
 	 */
 	TArray<AActor*> HittedActors;
-	int HitCount = 0;
+	// Blade position at the previous trace, to sweep the gap a fast swing leaves between two frames
+	FVector LastTraceStartLocation = FVector::ZeroVector;
+	FVector LastTraceEndLocation = FVector::ZeroVector;
+	bool bHasLastTraceLocation = false;
 
 	void Attack();
+	bool TraceSegment(const FVector& StartLocation, const FVector& EndLocation);
 
 protected:
 
@@ -43,4 +47,5 @@ public:
 	void SetupAttackComponent(UBaseCharacterData* InBaseCharacterData);
 	void EN_EndAttack();
 	void TraceHit();
+	void SetupTraceHit();
 };
